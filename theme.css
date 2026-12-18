@@ -8,12 +8,12 @@
    with the font's LICENSE file (required by the OFL).
    local() makes the app use the font installed on the system, if present,
    instead of downloading it.
-   NOTE: the tag in the URLs (@v1.2.0) must match a git tag in this repo. */
+   NOTE: the tag in the URLs (@v1.3.0) must match a git tag in this repo. */
 
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono"), local("IoskeleyMono-Regular"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-Regular.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -21,7 +21,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Italic"), local("IoskeleyMono-Italic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-Italic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -29,7 +29,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold"), local("IoskeleyMono-Bold"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-Bold.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -37,7 +37,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold Italic"), local("IoskeleyMono-BoldItalic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -45,7 +45,8 @@
 
 :root {
   --papier-font: "Papier Ioskeley", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --papier-line-height: 1.7; /* used by the editor plugins styled below */
+  --papier-line-height: 1.6; /* used by the editor plugins styled below */
+  --papier-heading-tracking: -0.5px; /* letter-spacing for headings in notes */
 
   /* ===== PALETTE ===== */
   --papier-bg:          #fbf8ef; /* main background – a faint hint of aged paper */
@@ -69,6 +70,7 @@
   /* ===== FONT ===== */
   --sn-stylekit-sans-serif-font: var(--papier-font); /* entire UI */
   --sn-stylekit-monospace-font: var(--papier-font);  /* code blocks, Markdown editors */
+  --sn-stylekit-editor-font-family: var(--papier-font); /* Super and plain text notes */
 
   /* ===== STATUS COLORS ===== */
   --sn-stylekit-info-color: var(--papier-accent);
@@ -142,7 +144,7 @@
   --items-column-border-left-color: var(--papier-border);
   --items-column-border-right-color: var(--papier-border);
   --items-column-search-background-color: var(--papier-bg-2);
-  --item-cell-selected-background-color: var(--papier-bg-3);
+  --item-cell-selected-background-color: var(--papier-bg-2);
   --item-cell-selected-border-left-color: var(--papier-accent);
   --editor-background-color: var(--papier-bg);
   --editor-header-bar-background-color: var(--papier-bg);
@@ -156,6 +158,22 @@
   --link-element-color: var(--papier-accent);
 }
 
+/* ===== APP-WIDE FONT =====
+   Standard Notes sets the UI font on html/body directly instead of reading
+   --sn-stylekit-sans-serif-font, so the family has to be set on elements.
+   Scoped to the app's own page (#app-group-root) so it never leaks into
+   editor plugin frames, which get their own rules below. */
+:where(body:has(#app-group-root)),
+:where(body:has(#app-group-root)) * {
+  font-family: var(--papier-font);
+}
+
+/* ===== HEADINGS IN NOTES ===== */
+.Lexical__h1, .Lexical__h2, .Lexical__h3,
+.Lexical__h4, .Lexical__h5, .Lexical__h6 {
+  letter-spacing: var(--papier-heading-tracking);
+}
+
 /* ===== EDITOR PLUGIN: Markdown (org.standardnotes.advanced-markdown-editor) =====
    Plugin editors run in their own frame and ignore the built-in
    Preferences → Appearance → Line height setting. Standard Notes passes the
@@ -165,4 +183,27 @@
 #sn-advanced-markdown-editor .editor-preview-side {
   font-family: var(--papier-font);
   line-height: var(--papier-line-height);
+}
+
+#sn-advanced-markdown-editor .cm-header,
+#sn-advanced-markdown-editor .editor-preview :is(h1, h2, h3, h4, h5, h6),
+#sn-advanced-markdown-editor .editor-preview-side :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: var(--papier-heading-tracking);
+}
+
+/* Preview uses the same paper as the editor instead of the darker sidebar tone. */
+#sn-advanced-markdown-editor .editor-preview-active,
+#sn-advanced-markdown-editor .editor-preview-active-side {
+  background-color: var(--papier-bg);
+}
+
+/* Code blocks and zebra table rows used the main background, which is now
+   the preview's own colour; give them the sidebar tone so they stay visible. */
+#sn-advanced-markdown-editor .editor-preview-active pre,
+#sn-advanced-markdown-editor .editor-preview-active-side pre,
+#sn-advanced-markdown-editor .editor-preview-active :is(p, li) code,
+#sn-advanced-markdown-editor .editor-preview-active-side :is(p, li) code,
+#sn-advanced-markdown-editor .editor-preview-active tr:nth-child(2n),
+#sn-advanced-markdown-editor .editor-preview-active-side tr:nth-child(2n) {
+  background-color: var(--papier-bg-2);
 }

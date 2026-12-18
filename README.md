@@ -11,7 +11,7 @@ A light theme for [Standard Notes](https://standardnotes.com): warm, slightly ye
    https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@main/ext.json
    ```
 
-3. Pick **Papier** from the themes in the quick settings menu.
+3. Pick **Papier** from the themes in the quick settings menu. The installed theme syncs to your other devices, but the active theme is chosen per device, so pick it on each one (web app included).
 
 **Install from the desktop or mobile app, not the web app.** The web app can't download self-hosted plugins and shows *"Error downloading package details"*. A theme installed on desktop syncs to your other devices.
 
@@ -35,7 +35,7 @@ All text colors meet WCAG AA contrast against the main background.
 ## Line height
 
 - **Super and plain text notes**: the theme leaves line height to you. Set it in **Preferences → Appearance → Line height** (a per-device setting).
-- **Markdown plugin** (`org.standardnotes.advanced-markdown-editor`): plugin editors ignore that setting, so the theme sets a line height of 1.7 for this editor. Change `--papier-line-height` in `theme.css` to adjust it.
+- **Markdown plugin** (`org.standardnotes.advanced-markdown-editor`): plugin editors ignore that setting, so the theme sets a line height of 1.6 for this editor. Change `--papier-line-height` in `theme.css` to adjust it.
 
 Other editor plugins keep their own line height.
 
