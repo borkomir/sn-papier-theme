@@ -34,7 +34,10 @@ All text colors meet WCAG AA contrast against the main background.
 
 ## Line height
 
-The theme leaves line height to you. Set it in **Preferences → Appearance → Line height** (it's a per-device setting, so set it on each device).
+- **Super and plain text notes**: the theme leaves line height to you. Set it in **Preferences → Appearance → Line height** (a per-device setting).
+- **Markdown plugin** (`org.standardnotes.advanced-markdown-editor`): plugin editors ignore that setting, so the theme sets a line height of 1.7 for this editor. Change `--papier-line-height` in `theme.css` to adjust it.
+
+Other editor plugins keep their own line height.
 
 ## Customizing
 

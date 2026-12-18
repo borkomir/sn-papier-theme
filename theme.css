@@ -8,12 +8,12 @@
    with the font's LICENSE file (required by the OFL).
    local() makes the app use the font installed on the system, if present,
    instead of downloading it.
-   NOTE: the tag in the URLs (@v1.1.0) must match a git tag in this repo. */
+   NOTE: the tag in the URLs (@v1.2.0) must match a git tag in this repo. */
 
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono"), local("IoskeleyMono-Regular"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-Regular.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -21,7 +21,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Italic"), local("IoskeleyMono-Italic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-Italic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -29,7 +29,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold"), local("IoskeleyMono-Bold"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-Bold.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -37,7 +37,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold Italic"), local("IoskeleyMono-BoldItalic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.2.0/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -45,6 +45,7 @@
 
 :root {
   --papier-font: "Papier Ioskeley", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --papier-line-height: 1.7; /* used by the editor plugins styled below */
 
   /* ===== PALETTE ===== */
   --papier-bg:          #fbf8ef; /* main background – a faint hint of aged paper */
@@ -153,4 +154,15 @@
   --text-selection-color: var(--papier-text);
   --text-selection-background-color: var(--papier-selection);
   --link-element-color: var(--papier-accent);
+}
+
+/* ===== EDITOR PLUGIN: Markdown (org.standardnotes.advanced-markdown-editor) =====
+   Plugin editors run in their own frame and ignore the built-in
+   Preferences → Appearance → Line height setting. Standard Notes passes the
+   active theme into that frame, so these rules apply there. */
+#sn-advanced-markdown-editor .CodeMirror,
+#sn-advanced-markdown-editor .editor-preview,
+#sn-advanced-markdown-editor .editor-preview-side {
+  font-family: var(--papier-font);
+  line-height: var(--papier-line-height);
 }
