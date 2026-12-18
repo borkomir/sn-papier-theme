@@ -13,7 +13,11 @@ A light theme for [Standard Notes](https://standardnotes.com): warm, slightly ye
 
 3. Pick **Papier** from the themes in the quick settings menu.
 
-Works on desktop and web. On iOS the theme colors apply; please report it if the font doesn't load.
+**Install from the desktop or mobile app, not the web app.** The web app can't download self-hosted plugins and shows *"Error downloading package details"*. A theme installed on desktop syncs to your other devices.
+
+If you still get that error, paste the contents of [`install-code.txt`](install-code.txt) into the same field instead of the URL. It contains `ext.json` embedded as a base64 `data:` URL, so nothing has to be downloaded at install time.
+
+Works on desktop and web once installed. On iOS the theme colors apply; please report it if the font doesn't load.
 
 ## Palette
 
