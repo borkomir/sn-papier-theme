@@ -1,0 +1,49 @@
+# Papier
+
+A light theme for [Standard Notes](https://standardnotes.com): warm, slightly yellowed paper, a single terracotta accent, and [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) across the whole interface.
+
+## Install
+
+1. In Standard Notes, open **Preferences → Plugins**.
+2. Scroll to **Install Custom Plugin**, paste the URL below and click **Install**:
+
+   ```
+   https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@main/ext.json
+   ```
+
+3. Pick **Papier** from the themes in the quick settings menu.
+
+Works on desktop and web. On iOS the theme colors apply; please report it if the font doesn't load.
+
+## Palette
+
+| Role | Color |
+|---|---|
+| Background | `#f7f2e4` |
+| Sidebars | `#efe8d6` |
+| Selection / hover | `#e6dcc5` |
+| Text | `#2a2620` |
+| Secondary text | `#5e564a` |
+| Accent | `#a9442b` |
+
+All text colors meet WCAG AA contrast against the main background.
+
+## Customizing
+
+Fork the repo and edit the `PALETTE` and `FONT` sections at the top of `theme.css`; every other variable derives from them.
+
+## Releasing a new version
+
+1. Bump `version` in `ext.json` and the `@vX.Y.Z` tag in the `url` field and in the `@font-face` URLs in `theme.css`.
+2. Commit, then tag: `git tag vX.Y.Z && git push --tags`.
+3. Purge the jsDelivr cache so clients pick up the new `ext.json`:
+   `https://purge.jsdelivr.net/gh/borkomir/sn-papier-theme@main/ext.json`
+
+## Credits
+
+- Font: [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) by ahatem, licensed under the SIL Open Font License 1.1 (see `fonts/LICENSE`).
+- Palette inspired by the [NexQL Claudy Day](https://vscodethemes.com/e/ric-v.nexql-themes/nexql-claudy-day) VS Code theme.
+
+## License
+
+Theme code (CSS, JSON): [MIT](LICENSE). Font files in `fonts/`: [SIL OFL 1.1](fonts/LICENSE).

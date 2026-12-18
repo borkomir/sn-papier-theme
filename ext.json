@@ -1,0 +1,18 @@
+{
+  "identifier": "com.borkomir.papier",
+  "name": "Papier",
+  "content_type": "SN|Theme",
+  "area": "themes",
+  "version": "1.0.0",
+  "description": "A light Standard Notes theme in yellowed-paper tones with a terracotta accent, set in Ioskeley Mono.",
+  "url": "https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.0.0/theme.css",
+  "latest_url": "https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@main/ext.json",
+  "marketing_url": "https://github.com/borkomir/sn-papier-theme",
+  "dock_icon": {
+    "type": "circle",
+    "background_color": "#a9442b",
+    "foreground_color": "#fffaf0",
+    "border_color": "#a9442b"
+  },
+  "statusBar": "dark-content"
+}
