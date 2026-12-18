@@ -43,12 +43,21 @@ Other editor plugins keep their own line height.
 
 Fork the repo and edit the `PALETTE` and `FONT` sections at the top of `theme.css`; every other variable derives from them.
 
+## Updates
+
+Standard Notes saves a theme's CSS address at install time and doesn't update it for self-hosted themes. `ext.json` therefore points to `@1/theme.css`, which jsDelivr resolves to the newest `v1.x.x` tag, so new releases reach you without reinstalling. jsDelivr may take up to a day to notice a new release; restart the app after that.
+
+If you installed Papier 1.0, uninstall it and install it again once to switch to this address.
+
 ## Releasing a new version
 
-1. Bump `version` in `ext.json` and the `@vX.Y.Z` tag in the `url` field and in the `@font-face` URLs in `theme.css`.
-2. Commit, then tag: `git tag vX.Y.Z && git push --tags`.
-3. Purge the jsDelivr cache so clients pick up the new `ext.json`:
-   `https://purge.jsdelivr.net/gh/borkomir/sn-papier-theme@main/ext.json`
+1. Bump `version` in `ext.json` and the `@vX.Y.Z` tag in the `@font-face` URLs in `theme.css`.
+2. Commit, then publish a GitHub release with a new tag `vX.Y.Z`.
+3. Purge the jsDelivr cache:
+   - `https://purge.jsdelivr.net/gh/borkomir/sn-papier-theme@1/theme.css`
+   - `https://purge.jsdelivr.net/gh/borkomir/sn-papier-theme@main/ext.json`
+
+A breaking change would go to `v2.x.x` and need `@2` in `ext.json`, so existing installs would stay on 1.x.
 
 ## Credits
 
