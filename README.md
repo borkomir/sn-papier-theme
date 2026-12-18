@@ -23,14 +23,18 @@ Tested on desktop. Reports from the web app and iOS are welcome, especially if t
 
 | Role | Color |
 |---|---|
-| Background | `#f7f2e4` |
-| Sidebars | `#efe8d6` |
-| Selection / hover | `#e6dcc5` |
+| Background | `#fbf8ef` |
+| Sidebars | `#f5f0e3` |
+| Selection / hover | `#ece5d3` |
 | Text | `#2a2620` |
-| Secondary text | `#5e564a` |
+| Secondary text | `#5a5246` |
 | Accent | `#a9442b` |
 
 All text colors meet WCAG AA contrast against the main background.
+
+## Line height
+
+The theme leaves line height to you. Set it in **Preferences → Appearance → Line height** (it's a per-device setting, so set it on each device).
 
 ## Customizing
 

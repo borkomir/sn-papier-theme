@@ -8,12 +8,12 @@
    with the font's LICENSE file (required by the OFL).
    local() makes the app use the font installed on the system, if present,
    instead of downloading it.
-   NOTE: the tag in the URLs (@v1.0.0) must match a git tag in this repo. */
+   NOTE: the tag in the URLs (@v1.1.0) must match a git tag in this repo. */
 
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono"), local("IoskeleyMono-Regular"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.0.0/fonts/IoskeleyMono-Regular.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -21,7 +21,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Italic"), local("IoskeleyMono-Italic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.0.0/fonts/IoskeleyMono-Italic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -29,7 +29,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold"), local("IoskeleyMono-Bold"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.0.0/fonts/IoskeleyMono-Bold.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -37,7 +37,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold Italic"), local("IoskeleyMono-BoldItalic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.0.0/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.1.0/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -47,16 +47,23 @@
   --papier-font: "Papier Ioskeley", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* ===== PALETTE ===== */
-  --papier-bg:        #f7f2e4; /* main background – yellowed paper */
-  --papier-bg-2:      #efe8d6; /* sidebars, note list */
-  --papier-bg-3:      #e6dcc5; /* selected items, hover */
-  --papier-border:    #ddd3bd;
-  --papier-text:      #2a2620; /* body text (13:1 contrast) */
-  --papier-text-2:    #5e564a; /* secondary text */
-  --papier-muted:     #7d7364; /* placeholders, counters */
-  --papier-accent:    #a9442b; /* accent – terracotta */
-  --papier-on-accent: #fffaf0;
-  --papier-selection: #f0d3c4; /* text selection */
+  --papier-bg:          #fbf8ef; /* main background – a faint hint of aged paper */
+  --papier-bg-2:        #f5f0e3; /* sidebars, contrast surfaces */
+  --papier-bg-3:        #ece5d3; /* selected items, hover */
+  --papier-border:      #e4dccb;
+  --papier-text:        #2a2620; /* body text (14:1 contrast) */
+  --papier-text-2:      #5a5246; /* secondary text */
+  --papier-text-3:      #4f483e; /* icons, strong secondary text */
+  --papier-muted:       #7a705f; /* placeholders, counters */
+  --papier-faint:       #b8ae9c; /* disabled, subtle dividers */
+  --papier-accent:      #a9442b; /* accent – terracotta */
+  --papier-accent-dark: #8f3822;
+  --papier-accent-soft: #a9442b14; /* accent tint for selected rows */
+  --papier-on-accent:   #fffaf0;
+  --papier-selection:   #f2d9cc; /* text selection */
+
+  --sn-stylekit-theme-type: light;
+  --sn-stylekit-theme-name: papier;
 
   /* ===== FONT ===== */
   --sn-stylekit-sans-serif-font: var(--papier-font); /* entire UI */
@@ -64,7 +71,9 @@
 
   /* ===== STATUS COLORS ===== */
   --sn-stylekit-info-color: var(--papier-accent);
+  --sn-stylekit-info-color-darkened: var(--papier-accent-dark);
   --sn-stylekit-info-contrast-color: var(--papier-on-accent);
+  --sn-stylekit-info-backdrop-color: var(--papier-accent-soft);
   --sn-stylekit-neutral-color: var(--papier-muted);
   --sn-stylekit-neutral-contrast-color: #ffffff;
   --sn-stylekit-success-color: #2e7d4f;
@@ -73,9 +82,23 @@
   --sn-stylekit-warning-contrast-color: #ffffff;
   --sn-stylekit-danger-color: #9e2a3a; /* deliberately more crimson than the accent, so "delete" doesn't look like a regular button */
   --sn-stylekit-danger-contrast-color: #ffffff;
+  --sn-stylekit-danger-light-color: #f6e1e2;
+
+  /* ===== PASSIVE GREYS (icons, secondary text, hover, dividers) =====
+     The default theme uses cool greys here; without these the UI chrome
+     still looks like the stock theme. */
+  --sn-stylekit-passive-color-0: var(--papier-text-3);
+  --sn-stylekit-passive-color-1: var(--papier-muted);
+  --sn-stylekit-passive-color-2: var(--papier-faint);
+  --sn-stylekit-passive-color-3: var(--papier-border);
+  --sn-stylekit-passive-color-4: var(--papier-bg-3);
+  --sn-stylekit-passive-color-4-opacity-variant: #b8ae9c3d;
+  --sn-stylekit-passive-color-5: var(--papier-bg-2);
+  --sn-stylekit-passive-color-6: #e9e1cf;
+  --sn-stylekit-passive-color-super-light: #f8f4ea;
 
   /* ===== BACKGROUNDS, TEXT, BORDERS ===== */
-  --sn-stylekit-shadow-color: #d6cbb2;
+  --sn-stylekit-shadow-color: #ddd4c1;
   --sn-stylekit-background-color: var(--papier-bg);
   --sn-stylekit-foreground-color: var(--papier-text);
   --sn-stylekit-border-color: var(--papier-border);
@@ -89,8 +112,7 @@
   --sn-stylekit-secondary-border-color: var(--papier-border);
   --sn-stylekit-secondary-contrast-background-color: var(--papier-bg-3);
   --sn-stylekit-secondary-contrast-foreground-color: var(--papier-text);
-  --sn-stylekit-secondary-contrast-border-color: var(--papier-border);
-  --sn-styleki--secondary-contrast-border-color: var(--papier-border); /* typo copied from the official docs – kept just in case */
+  --sn-stylekit-secondary-contrast-border-color: var(--papier-faint);
 
   --sn-stylekit-editor-background-color: var(--papier-bg);
   --sn-stylekit-editor-foreground-color: var(--papier-text);
@@ -98,18 +120,36 @@
 
   --sn-stylekit-input-placeholder-color: var(--papier-muted);
   --sn-stylekit-input-border-color: var(--papier-border);
-  --sn-stylekit-scrollbar-thumb-color: #d3c8af;
+  --sn-stylekit-scrollbar-thumb-color: #d8cfbb;
   --sn-stylekit-scrollbar-track-border-color: var(--papier-border);
 
-  /* ===== OPTIONAL OVERRIDES ===== */
+  /* ===== DESKTOP APP TITLE BAR ===== */
+  --sn-desktop-titlebar-bg-color: var(--papier-bg-2);
+  --sn-desktop-titlebar-border-color: var(--papier-border);
+  --sn-desktop-titlebar-ui-color: var(--papier-text-2);
+  --sn-desktop-titlebar-ui-hover-color: var(--papier-accent);
+
+  /* ===== PANES AND COMPONENTS ===== */
+  --modal-background-color: var(--papier-bg);
   --navigation-column-background-color: var(--papier-bg-2);
+  --navigation-section-title-color: var(--papier-text-2);
+  --navigation-item-text-color: var(--papier-text-2);
+  --navigation-item-count-color: var(--papier-muted);
   --navigation-item-selected-background-color: var(--papier-bg-3);
   --items-column-background-color: var(--papier-bg);
   --items-column-items-background-color: var(--papier-bg);
+  --items-column-border-left-color: var(--papier-border);
+  --items-column-border-right-color: var(--papier-border);
+  --items-column-search-background-color: var(--papier-bg-2);
   --item-cell-selected-background-color: var(--papier-bg-3);
   --item-cell-selected-border-left-color: var(--papier-accent);
   --editor-background-color: var(--papier-bg);
   --editor-header-bar-background-color: var(--papier-bg);
+  --editor-pane-background-color: var(--papier-bg);
+  --editor-pane-editor-background-color: var(--papier-bg);
+  --editor-title-bar-border-bottom-color: var(--papier-border);
+  --preferences-background-color: var(--papier-bg-2);
+  --panel-resizer-background-color: var(--papier-bg-3);
   --text-selection-color: var(--papier-text);
   --text-selection-background-color: var(--papier-selection);
   --link-element-color: var(--papier-accent);
