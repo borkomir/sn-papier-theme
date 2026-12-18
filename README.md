@@ -17,7 +17,7 @@ A light theme for [Standard Notes](https://standardnotes.com): warm, slightly ye
 
 If you still get that error, paste the contents of [`install-code.txt`](install-code.txt) into the same field instead of the URL. It contains `ext.json` embedded as a base64 `data:` URL, so nothing has to be downloaded at install time.
 
-Works on desktop and web once installed. On iOS the theme colors apply; please report it if the font doesn't load.
+Tested on desktop. Reports from the web app and iOS are welcome, especially if the font doesn't load.
 
 ## Palette
 
