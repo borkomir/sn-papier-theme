@@ -43,17 +43,27 @@ Other editor plugins keep their own line height.
 
 Fork the repo and edit the `PALETTE` and `FONT` sections at the top of `theme.css`; every other variable derives from them.
 
+## Font
+
+The theme uses [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) everywhere. Where it comes from depends on the app:
+
+- **Desktop**: the app's security policy blocks web fonts, so **install Ioskeley Mono on your computer** and restart Standard Notes. Without it you get the colours and a system monospace font.
+- **Web**: the font is downloaded automatically.
+- **iOS**: not verified yet. If the font doesn't show, installing it on the device should help.
+
 ## Updates
 
-Standard Notes saves a theme's CSS address at install time and doesn't update it for self-hosted themes. `ext.json` therefore points to `@1/theme.css`, which jsDelivr resolves to the newest `v1.x.x` tag, so new releases reach you without reinstalling. jsDelivr may take up to a day to notice a new release; restart the app after that.
+- **Desktop** downloads a local copy of the theme (`download_url` in `ext.json`) because its security policy only allows stylesheets served by the app itself. It checks `latest_url` for newer versions on its own.
+- **Web and mobile** load `theme.css` from `@1`, which jsDelivr resolves to the newest `v1.x.x` tag. jsDelivr may take up to a day to notice a new release; restart the app after that.
 
-If you installed Papier 1.0, uninstall it and install it again once to switch to this address.
+If you installed Papier before 1.3.0, uninstall it and install it again once.
 
 ## Releasing a new version
 
-1. Bump `version` in `ext.json` and the `@vX.Y.Z` tag in the `@font-face` URLs in `theme.css`.
-2. Commit, then publish a GitHub release with a new tag `vX.Y.Z`.
-3. Purge the jsDelivr cache:
+1. Bump the version in `ext.json` (`version` and the tag in `download_url`) and in `package.json`, and the `@vX.Y.Z` tag in the `@font-face` URLs in `theme.css`.
+2. Regenerate `install-code.txt` (base64 of a `data:application/json;base64,…` URL holding `ext.json`).
+3. Commit, then publish a GitHub release with a new tag `vX.Y.Z`.
+4. Purge the jsDelivr cache:
    - `https://purge.jsdelivr.net/gh/borkomir/sn-papier-theme@1/theme.css`
    - `https://purge.jsdelivr.net/gh/borkomir/sn-papier-theme@main/ext.json`
 
