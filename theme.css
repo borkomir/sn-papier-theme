@@ -8,12 +8,12 @@
    with the font's LICENSE file (required by the OFL).
    local() makes the app use the font installed on the system, if present,
    instead of downloading it.
-   NOTE: the tag in the URLs (@v1.3.0) must match a git tag in this repo. */
+   NOTE: the tag in the URLs (@v1.3.1) must match a git tag in this repo. */
 
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono"), local("IoskeleyMono-Regular"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-Regular.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.1/fonts/IoskeleyMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -21,7 +21,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Italic"), local("IoskeleyMono-Italic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-Italic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.1/fonts/IoskeleyMono-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -29,7 +29,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold"), local("IoskeleyMono-Bold"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-Bold.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.1/fonts/IoskeleyMono-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -37,7 +37,7 @@
 @font-face {
   font-family: "Papier Ioskeley";
   src: local("Ioskeley Mono Bold Italic"), local("IoskeleyMono-BoldItalic"),
-       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.0/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
+       url("https://cdn.jsdelivr.net/gh/borkomir/sn-papier-theme@v1.3.1/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -168,9 +168,15 @@
   font-family: var(--papier-font);
 }
 
-/* ===== HEADINGS IN NOTES ===== */
+/* ===== HEADINGS AND TITLES =====
+   Headings in Super notes, the note/file title above the editor and note
+   titles in the list. The list title has no class of its own, so it is
+   matched by its utility classes (break-word + font-semibold). */
 .Lexical__h1, .Lexical__h2, .Lexical__h3,
-.Lexical__h4, .Lexical__h5, .Lexical__h6 {
+.Lexical__h4, .Lexical__h5, .Lexical__h6,
+#note-title-editor,
+#file-title-editor,
+.content-list-item .break-word.font-semibold {
   letter-spacing: var(--papier-heading-tracking);
 }
 
